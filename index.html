@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="國小乘法九九樂：每天五分鐘闖關練習，離線可用，資料只存在本機。">
+<meta name="theme-color" content="#fff6d6">
+<title>乘法九九樂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <h1>🌟 乘法九九樂</h1>
+  <nav aria-label="主選單">
+    <button class="nav" id="nav-home" type="button">首頁</button>
+    <button class="nav" id="nav-album" type="button">貼紙本</button>
+    <button class="nav" id="nav-parent" type="button">家長頁</button>
+    <button class="nav" id="nav-sound" type="button" aria-pressed="true">🔊 音效開</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- 首頁 -->
+<section id="s-home" aria-labelledby="h-home">
+  <h2 id="h-home">今天想練哪些？</h2>
+  <div class="card pet-card">
+    <div class="pet" id="home-pet" aria-hidden="true">🥚</div>
+    <div>
+      <p id="home-pet-text" class="big"></p>
+      <p id="home-streak"></p>
+    </div>
+  </div>
+
+  <form id="range-form" class="card">
+    <fieldset>
+      <legend>練習範圍（乘數與被乘數都在範圍內）</legend>
+      <div class="row">
+        <label for="r-min">從</label>
+        <select id="r-min"></select>
+        <label for="r-max">到</label>
+        <select id="r-max"></select>
+      </div>
+      <div class="row quick" role="group" aria-label="快速選擇">
+        <button type="button" class="chip" data-q="2-5">2～5</button>
+        <button type="button" class="chip" data-q="6-8">6～8（常忘）</button>
+        <button type="button" class="chip" data-q="1-9">全部 1～9</button>
+      </div>
+      <div class="row">
+        <input type="checkbox" id="wrong-only">
+        <label for="wrong-only">只練我常錯的</label>
+      </div>
+      <p id="range-note" class="note" role="status"></p>
+    </fieldset>
+    <button type="submit" class="btn primary huge">開始闖關（10 題）</button>
+  </form>
+
+  <details class="card">
+    <summary>使用說明</summary>
+    <ol>
+      <li>選好範圍，按「開始闖關」，一回合 10 題，沒有倒數計時，慢慢想沒關係。</li>
+      <li>用畫面上的數字鍵或鍵盤輸入答案，按「確定」（或 Enter）。</li>
+      <li>答錯會顯示正確答案和星星圖，幫助看懂「幾排、每排幾個」。</li>
+      <li>完成一回合可以得到貼紙、讓小動物長大；連續天數越多，解鎖越多貼紙。</li>
+      <li>家長頁可看最近七天練習次數與最常答錯的題目。</li>
+      <li>所有紀錄只存在這台裝置的瀏覽器，不會上傳。</li>
+    </ol>
+  </details>
+</section>
+
+<!-- 題目 -->
+<section id="s-quiz" hidden aria-labelledby="q-progress">
+  <div class="quizhead">
+    <button type="button" class="btn small" id="q-quit">← 離開</button>
+    <p id="q-progress" class="big" tabindex="-1"></p>
+  </div>
+  <div class="progress" aria-hidden="true"><div id="q-bar"></div></div>
+  <div class="card quiz">
+    <p id="q-text" class="question"></p>
+    <div id="q-answer" class="answer" aria-live="polite" aria-label="你的答案">&nbsp;</div>
+    <div id="q-feedback" class="feedback" role="status" aria-live="assertive"></div>
+    <div id="q-visual" class="visual"></div>
+    <div id="pad" class="pad" role="group" aria-label="數字鍵盤"></div>
+    <button type="button" class="btn primary huge" id="q-next" hidden>下一題 ➜</button>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section id="s-result" hidden aria-labelledby="h-result">
+  <div class="card center">
+    <h2 id="h-result" tabindex="-1">回合完成！</h2>
+    <p id="res-score" class="big"></p>
+    <div class="pet" id="res-pet" aria-hidden="true"></div>
+    <p id="res-pet-text"></p>
+    <div id="res-new"></div>
+    <p id="res-streak"></p>
+    <div id="res-wrong"></div>
+    <div class="row center">
+      <button type="button" class="btn primary" id="res-again">再玩一回合</button>
+      <button type="button" class="btn" id="res-home">回首頁</button>
+    </div>
+  </div>
+</section>
+
+<!-- 貼紙本 -->
+<section id="s-album" hidden aria-labelledby="h-album">
+  <h2 id="h-album" tabindex="-1">我的貼紙本</h2>
+  <p id="album-summary"></p>
+  <ul id="album" class="album"></ul>
+</section>
+
+<!-- 家長頁 -->
+<section id="s-parent" hidden aria-labelledby="h-parent">
+  <h2 id="h-parent" tabindex="-1">家長頁</h2>
+  <div class="card">
+    <h3>最近七天練習回合數</h3>
+    <div id="week" class="week"></div>
+    <p id="week-sum"></p>
+  </div>
+  <div class="card">
+    <h3>最常答錯的題目</h3>
+    <div id="wrong-list"></div>
+  </div>
+  <div class="card">
+    <h3>資料與隱私</h3>
+    <p>所有紀錄只存在這台裝置的瀏覽器（localStorage），不會上傳，也沒有蒐集任何個人資料。</p>
+    <button type="button" class="btn danger" id="clear-all">清除所有紀錄</button>
+    <p id="clear-msg" role="status"></p>
+  </div>
+</section>
+
+</main>
+<footer><p>無廣告・無外部連結・資料只留在本機</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
